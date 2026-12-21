@@ -3,7 +3,8 @@
   "version": "2.7.2",
   "scripts": {
     "dev": "nuxt dev",
-    "build": "nuxt build"
+    "build": "nuxt build",
+    "generate": "nuxt generate"
   },
   "dependencies": {
     "@mapbox/mapbox-gl-geocoder": "^5.0.3",

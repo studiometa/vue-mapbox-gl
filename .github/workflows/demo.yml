@@ -1,10 +1,11 @@
 name: demo
 
 # The Nuxt demo, served at vue-mapbox-gl-demo.pages.dev by the
-# `vue-mapbox-gl-demo` Cloudflare Pages project. It is built with the
-# `cloudflare_pages` Nitro preset, so pages are still rendered on the server
-# (by Pages Functions). `develop` is its production branch; pull requests
-# get a preview deployment.
+# `vue-mapbox-gl-demo` Cloudflare Pages project. `nuxt generate` renders
+# every page on the server, in Node, at build time; Pages serves the result as
+# static files. The geocoder's dependencies need Node, so the pages cannot be
+# rendered in a Worker. `develop` is the production branch; pull requests get
+# a preview deployment.
 
 on:
   push:
@@ -28,9 +29,7 @@ jobs:
       - run: npm ci
 
       - name: Build the demo
-        run: npm run demo:build
-        env:
-          NITRO_PRESET: cloudflare_pages
+        run: npm run demo:generate
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
@@ -38,4 +37,4 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          command: pages deploy packages/demo/dist --project-name=vue-mapbox-gl-demo --branch=${{ github.head_ref || github.ref_name }}
+          command: pages deploy packages/demo/.output/public --project-name=vue-mapbox-gl-demo --branch=${{ github.head_ref || github.ref_name }}
