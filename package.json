@@ -11,6 +11,7 @@
     "docs:build": "npm run build -w @studiometa/vue-mapbox-gl-docs",
     "demo:dev": "npm run dev -w @studiometa/vue-mapbox-gl-demo",
     "demo:build": "npm run build -w @studiometa/vue-mapbox-gl-demo",
+    "demo:generate": "npm run generate -w @studiometa/vue-mapbox-gl-demo",
     "lint": "npm run lint:eslint",
     "lint:eslint": "eslint packages/{vue-mapbox-gl,demo} --cache",
     "lint:types": "vue-tsc --noEmit",
