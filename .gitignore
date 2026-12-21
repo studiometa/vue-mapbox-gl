@@ -9,3 +9,4 @@ npm-debug.log*
 /packages/demo/.output/
 /packages/coverage/
 .eslintcache
+packages/demo/dist
