@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+### Changed
+
+- **Docs:** host the documentation on Cloudflare Pages instead of Netlify, with Cloudflare Web Analytics instead of Plausible ([#320](https://github.com/studiometa/vue-mapbox-gl/pull/320))
+
 ## [v2.7.2](https://github.com/studiometa/vue-mapbox-gl/compare/2.7.1...2.7.2) (2025-02-12)
 
 ### Fixed
